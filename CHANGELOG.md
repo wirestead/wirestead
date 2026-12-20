@@ -6,6 +6,38 @@ This project follows the Keep a Changelog section names where practical. The
 core C++ API is still pre-1.0; see `docs/api_stability.md` for compatibility
 and ABI policy.
 
+## v0.10.3 - 2026-12-20
+
+### Fixed
+
+- Builds against Boost 1.89 and later, which removed the Boost.System stub
+  library and its `boost_system` CMake package, so configure failed on
+  Ubuntu 26.04 and any other platform shipping 1.89+. Both the build and the
+  installed `wiresteadConfig.cmake` now request the `system` component as
+  optional and link `Boost::system`, `Boost::headers` or `Boost::boost`,
+  whichever exists. The pkg-config file lists `-lboost_system` only when a real
+  stub library is present (#739).
+
+### Changed
+
+- The compiler checks match what the code already required. GCC 10 and Clang 14
+  could pass the configure step but failed in the build, since
+  `<source_location>` is included unconditionally; CMake now rejects them up
+  front and requires GCC 11+ or Clang 15+. It also enforces MSVC 2022 (19.30+),
+  which the README already stated. No compiler that built v0.10.2 is affected
+  (#737).
+- Packaging: `package.xml` and the CPack DEB package no longer depend on
+  `libboost-system-dev`. Consumers need only `libboost-dev`, and Ubuntu 26.04
+  does not ship the old package, so the rosdep key would not resolve for ROS 2
+  Lyrical and Rolling (#739).
+- CI builds on Ubuntu 26.04 (amd64 and arm64) with the system Boost, ahead of
+  releasing into Lyrical and Rolling (#739).
+
+### Documentation
+
+- README and `docs/installation.md` list the ROS 2 apt packages
+  (`ros-jazzy-wirestead`, `ros-humble-wirestead`) as an install path (#740).
+
 ## v0.10.2 - 2026-11-21
 
 ### Fixed

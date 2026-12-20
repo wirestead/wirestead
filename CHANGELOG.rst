@@ -8,6 +8,17 @@ the ROS release tooling, which reads reStructuredText. ``CHANGELOG.md`` remains
 the full changelog and covers every release, including the ones before this
 file existed.
 
+0.10.3 (2026-12-20)
+-------------------
+* Fix configuring against Boost 1.89+ (Ubuntu 26.04), which no longer ships
+  the Boost.System stub library: the ``system`` component is now optional in
+  the build and in ``wiresteadConfig.cmake``.
+* Drop the ``libboost-system-dev`` dependency; ``libboost-dev`` is enough.
+* Require GCC 11+, Clang 15+ or MSVC 2022 at configure time. GCC 10 and
+  Clang 14 already failed in the build because of ``std::source_location``.
+* Document installing from the ROS 2 apt repository.
+* Contributors: Jinwoo Sung
+
 0.10.2 (2026-11-21)
 -------------------
 * Fix an idle timeout closing a connection immediately after data that arrived

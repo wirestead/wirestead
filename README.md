@@ -93,7 +93,7 @@ sudo apt install ros-jazzy-wirestead   # or ros-humble-wirestead
 include(FetchContent)
 FetchContent_Declare(wirestead
     GIT_REPOSITORY https://github.com/wirestead/wirestead.git
-    GIT_TAG v0.10.2)
+    GIT_TAG v0.10.3)
 FetchContent_MakeAvailable(wirestead)
 target_link_libraries(your_target PRIVATE wirestead::wirestead)
 ```
