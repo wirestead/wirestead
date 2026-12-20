@@ -1,5 +1,5 @@
 Name:           wirestead
-Version:        0.10.2
+Version:        0.10.3
 Release:        0
 Summary:        Async serial, TCP, UDP and Unix socket communication library
 License:        Apache-2.0
