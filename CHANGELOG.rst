@@ -8,7 +8,7 @@ the ROS release tooling, which reads reStructuredText. ``CHANGELOG.md`` remains
 the full changelog and covers every release, including the ones before this
 file existed.
 
-0.10.3 (YYYY-MM-DD)
+0.10.3 (2026-12-20)
 -------------------
 * Fix configuring against Boost 1.89+ (Ubuntu 26.04), which no longer ships
   the Boost.System stub library: the ``system`` component is now optional in

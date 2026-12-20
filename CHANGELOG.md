@@ -6,7 +6,7 @@ This project follows the Keep a Changelog section names where practical. The
 core C++ API is still pre-1.0; see `docs/api_stability.md` for compatibility
 and ABI policy.
 
-## v0.10.3 - YYYY-MM-DD
+## v0.10.3 - 2026-12-20
 
 ### Fixed
 
