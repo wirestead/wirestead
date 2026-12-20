@@ -1,7 +1,7 @@
 # ROS 2 Support Analysis
 
-Status: implementation started
-Reviewed: 2026-08-15
+Status: core released for Jazzy and Humble; adapter not yet released
+Reviewed: 2026-12-20
 
 > **Implementation decision:** Wirestead core will be registered directly as
 > the plain-CMake ROS package `wirestead`. ROS-specific integration lives in
@@ -67,14 +67,25 @@ Delivered since this analysis was first written (2026-08-13..15):
 - ROS-level integration tests: the driver's lifecycle and I/O are exercised over
   a pseudo-terminal.
 
+Released since then:
+
+- the core package `wirestead` has carried `package.xml` since v0.9.4 and has
+  been bloomed into Jazzy and Humble since 0.9.6-1, with releases through
+  0.10.2-1 in `ros2-gbp/wirestead-release`. Users install
+  `ros-jazzy-wirestead` and `ros-humble-wirestead` from apt;
+- rosdistro lists source entries for both `wirestead` and `wirestead_ros` in
+  Jazzy and Humble.
+
 The following ROS-specific capabilities are not yet complete:
 
-- a released Wirestead tag containing its new plain-CMake `package.xml`;
+- a Rolling and Lyrical release of `wirestead`, planned now that v0.10.3 builds
+  on Ubuntu 26.04 (see the release checklist);
+- a bloom release of `wirestead_ros`: it has source entries but no release in
+  `ros2-gbp/wirestead_ros-release`, so it is not available from apt;
 - ROS messages defining binary frames and server connection identity;
 - composable nodes, launch files, and a documented QoS policy (the reference
   driver is a lifecycle node with parameters, but the bridge nodes are not
-  built);
-- bloom and rosdistro release metadata.
+  built).
 
 ## Verified build integration
 
