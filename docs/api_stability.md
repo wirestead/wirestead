@@ -23,6 +23,9 @@ User-facing APIs include:
 - `send(...)`, `try_send(...)`
 - `send_move(...)`, `try_send_move(...)`
 - `send_shared(...)`, `try_send_shared(...)`
+- `SendResult` and `SendRejection`, returned by every wrapper send, and
+  `FanoutResult`, returned by server fanout (since v0.10.0; see
+  `docs/send_result.md` and `docs/server_fanout_results.md`)
 - TCP/UDP socket tuning builder options
 - TCP/UDP idle timeout builder options
 
@@ -86,11 +89,6 @@ in v0.10.0; see `docs/migration-from-unilink.md`.
 `RuntimeStats` is a user-facing diagnostics snapshot. It is not a
 synchronization primitive.
 
-## Design-only APIs
-
-`SendResult` is currently design-only unless explicitly implemented in a future
-release. It is not part of the runtime API in the current release line.
-
 ## Exported symbols
 
 The shared library exports the symbols this project owns and nothing else.
@@ -136,6 +134,9 @@ advanced API requires otherwise.
 ## Python Binding Compatibility
 
 The Python binding follows the C++ core minor release line. Python package
-0.9.x targets Wirestead C++ core 0.9.x. Patch versions may differ when the
+0.10.x targets Wirestead C++ core 0.10.x. Patch versions may differ when the
 Python package contains packaging, CI, binding, or documentation fixes that do
 not require a matching C++ core patch release.
+
+The Python send methods still return `bool`. `SendResult` and `FanoutResult`
+are C++ API only; exposing them to Python would be new binding API.
